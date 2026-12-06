@@ -95,6 +95,7 @@ function friendly(msg, status) {
   if (/expired|invalid/i.test(msg) && /token|otp|code/i.test(msg)) return 'That code is wrong or has expired. Check the latest email, or send a new code.';
   if (/sending|smtp|email/i.test(msg) && status >= 500) return "We couldn't send the email right now. Please try again in a few minutes.";
   if (/signups? not allowed/i.test(msg)) return 'New accounts are not open right now.';
+  if (/provider.*not enabled|unsupported provider/i.test(msg)) return 'Google sign-in is not enabled yet. Please use your email instead.';
   return msg;
 }
 
@@ -134,9 +135,14 @@ const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).re
 export async function signInWithGoogle(next = '/account') {
   const c = cfg();
   if (!c) throw new Error('Accounts are not available yet.');
+  if (!globalThis.crypto?.subtle) throw new Error('Google sign-in requires a secure HTTPS connection.');
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
   const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-  sessionStorage.setItem(PKCE_KEY, JSON.stringify({ verifier, next: safeNext(next) }));
+  try {
+    sessionStorage.setItem(PKCE_KEY, JSON.stringify({ verifier, next: safeNext(next) }));
+  } catch {
+    throw new Error('Please allow browser storage for this site to sign in with Google.');
+  }
   const redirect = `${location.origin}/account/callback`;
   location.href = `${c.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirect)}&code_challenge=${challenge}&code_challenge_method=s256`;
 }

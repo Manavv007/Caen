@@ -7,21 +7,21 @@ import { formatInr } from '../lib/format.js';
 interface Props { product: import('@caen/commerce/catalog.js').Product; eager?: boolean }
 const { product: p, eager = false } = Astro.props;
 ---
-<a href={productUrl(p)} class="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-shadow hover:shadow-lg">
+<a href={productUrl(p)} class="group flex flex-col overflow-hidden rounded-xl border border-line/80 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-lg hover:border-gold/40">
   <div class="relative aspect-square overflow-hidden bg-cream">
-    <ProductImage image={p.image} eager={eager} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+    <ProductImage image={p.image} eager={eager} class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
     {p.tryOn && (
-      <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink shadow-sm">
-        <Icon name="photo_camera" class="h-3.5 w-3.5 text-gold" /> Try on
+      <span class="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-medium uppercase tracking-wider text-ink shadow-sm border border-line/60">
+        <Icon name="photo_camera" class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-gold" /> Try on
       </span>
     )}
   </div>
-  <div class="flex flex-1 flex-col p-4">
-    <span class="eyebrow mb-1 text-[10px]">{p.label}</span>
-    <h3 class="font-garamond text-[20px] leading-snug">{p.name}</h3>
-    <div class="mt-auto flex items-baseline justify-between border-t border-line pt-3">
-      <span class="text-[15px] font-semibold">{formatInr(p.priceInr)}</span>
-      <span class="text-[12px] text-subtle">{p.detail}</span>
+  <div class="flex flex-1 flex-col p-3 sm:p-4">
+    <span class="eyebrow text-[9px] sm:text-[10px] tracking-[0.16em] mb-1 truncate">{p.label}</span>
+    <h3 class="font-garamond text-[16px] sm:text-[19px] leading-snug line-clamp-2 min-h-[2.5em] text-ink group-hover:text-gold transition-colors">{p.name}</h3>
+    <div class="mt-auto flex items-baseline justify-between border-t border-line/80 pt-2.5 sm:pt-3">
+      <span class="text-[13.5px] sm:text-[15px] font-semibold text-ink">{formatInr(p.priceInr)}</span>
+      <span class="text-[11px] sm:text-[12px] text-subtle truncate max-w-[55%] text-right">{p.detail}</span>
     </div>
   </div>
 </a>

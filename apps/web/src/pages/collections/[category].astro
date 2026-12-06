@@ -11,11 +11,11 @@ const { category } = Astro.props;
 const products = getProducts({ category: category.slug });
 ---
 <Base title={category.name} description={`${category.blurb} in hallmarked gold and certified diamonds.`}>
-  <section class="container-page py-10 lg:py-14">
-    <nav class="text-[12px] text-subtle" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/collections" class="hover:text-ink">Collections</a> / <span class="text-ink">{category.name}</span></nav>
-    <h1 class="mt-4 font-garamond text-[40px] lg:text-[48px]">{category.name}</h1>
-    <p class="mt-1 text-[14px] text-muted">{category.blurb} · {products.length} {products.length === 1 ? 'piece' : 'pieces'}</p>
-    <div class="mt-6"><CategoryNav active={category.slug} /></div>
-    <div class="mt-8"><ProductGrid products={products} /></div>
+  <section class="container-page py-6 sm:py-10 lg:py-14">
+    <nav class="text-[11px] sm:text-[12px] text-subtle" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/collections" class="hover:text-ink">Collections</a> / <span class="text-ink">{category.name}</span></nav>
+    <h1 class="mt-2.5 font-garamond text-[28px] sm:text-[36px] lg:text-[48px] leading-tight">{category.name}</h1>
+    <p class="mt-1 text-[12px] sm:text-[14px] text-muted">{category.blurb} · {products.length} {products.length === 1 ? 'piece' : 'pieces'}</p>
+    <div class="mt-4 sm:mt-6"><CategoryNav active={category.slug} /></div>
+    <div class="mt-6 sm:mt-8"><ProductGrid products={products} /></div>
   </section>
 </Base>

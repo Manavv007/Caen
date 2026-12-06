@@ -36,7 +36,7 @@ export const CATEGORIES = [
     "name": "Rings",
     "blurb": "Solitaires, bands and heirloom rings",
     "image": {
-      "src": "https://lh3.googleusercontent.com/aida/AEtjO1UJcRo61jKAm8_nfTiTz12l64Aj00akg5lHNVWC8zTwzaTSC0FBw4L566neH_KzElo4HR4FYBNrMcvslMz1AzuSLPs4Ei7WTlUG3b5Mck3WZhxt8r3wsnROq8ASBSn43vfVVeEkzv3JE0hg3btYoNBbKUIyoG1-cu9_XTQdG7wRODPLXRGHApjryE3-cKQEz0mBXme3q5TFaeN31GMuUlXXup6dP7OQHF_DnFU30wJkWzRudu-xlcFQkg",
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB7OPfWs8qGNPuT9MhW85Hg0j8B78eJV77vgJq955LBddRFmoCzEF-rrGGGivVTCw-V1NbdrDV6uVZV6qvdbBcq-y4Qq5dSyd_yf0Vt7COkmZbfrVU8lsNNENUsYyFjhb3qFV3lfBm26JDowttb20nln-q6ln327KkC3a3SBAK6Lih0JKwF_xx7z1SvQouMojIWDHUBOnqq2EXOyG5Ka4oTpmbgbJHRL4ScbzT5s51K8sT60FIHV9_Q",
       "alt": "Luxury diamond solitaire ring with brilliant round cut resting on an ivory textured limestone plinth in ambient lighting"
     }
   },
@@ -119,7 +119,7 @@ export const PRODUCTS = [
     "label": "Heirloom",
     "detail": "0.90 ct certified",
     "image": {
-      "src": "https://lh3.googleusercontent.com/aida/AEtjO1UJcRo61jKAm8_nfTiTz12l64Aj00akg5lHNVWC8zTwzaTSC0FBw4L566neH_KzElo4HR4FYBNrMcvslMz1AzuSLPs4Ei7WTlUG3b5Mck3WZhxt8r3wsnROq8ASBSn43vfVVeEkzv3JE0hg3btYoNBbKUIyoG1-cu9_XTQdG7wRODPLXRGHApjryE3-cKQEz0mBXme3q5TFaeN31GMuUlXXup6dP7OQHF_DnFU30wJkWzRudu-xlcFQkg",
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB7OPfWs8qGNPuT9MhW85Hg0j8B78eJV77vgJq955LBddRFmoCzEF-rrGGGivVTCw-V1NbdrDV6uVZV6qvdbBcq-y4Qq5dSyd_yf0Vt7COkmZbfrVU8lsNNENUsYyFjhb3qFV3lfBm26JDowttb20nln-q6ln327KkC3a3SBAK6Lih0JKwF_xx7z1SvQouMojIWDHUBOnqq2EXOyG5Ka4oTpmbgbJHRL4ScbzT5s51K8sT60FIHV9_Q",
       "alt": "Kavya Heirloom Ring featuring an archival solitaire cut diamond in a hand-sculpted gold basket on a light travertine surface"
     },
     "tryOn": null,

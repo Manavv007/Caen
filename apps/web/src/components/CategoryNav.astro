@@ -4,7 +4,7 @@ interface Props { active?: string }
 const { active } = Astro.props;
 // block (not inline): an inline link's vertical padding overflows its line box, and the
 // horizontally scrolling <nav> clips it, cutting off the pill's top and bottom.
-const link = 'block whitespace-nowrap rounded-full border px-4 py-2 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors';
+const link = 'block whitespace-nowrap rounded-full border px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.12em] transition-colors';
 ---
 <nav aria-label="Categories" class="-mx-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
   <ul class="flex gap-2">

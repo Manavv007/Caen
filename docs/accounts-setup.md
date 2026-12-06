@@ -19,19 +19,22 @@ connect a real one. Free options:
   domain verified, e.g. `orders@yourdomain.in`.
 
 Then in **Supabase → Authentication → Emails → SMTP Settings**: enable
-custom SMTP and enter host (Brevo: `smtp-relay.brevo.com`), port `587`,
-username, the SMTP key as password, sender email and sender name
-`CAEN JEWELS`. Save.
+custom SMTP and enter host (Brevo: `smtp-relay.brevo.com`, Resend:
+`smtp.resend.com`), port `587` (or `465`), username (Resend: `resend`), the
+API/SMTP key as password, sender email and sender name `CAEN JEWELS`. Save.
 
-Until then, Supabase sends its default email, which has a one-time
-**sign-in link** instead of a code. That works too: tapping the link signs
-the customer in (on any device). Some email apps open links in the
-background to scan them, which can use the link up before the customer
+Until custom SMTP is enabled, Supabase sends its default email, which has a
+one-time **sign-in link** instead of a 6-digit code. That works too: tapping
+the link signs the customer in (on any device). Some email apps open links in
+the background to scan them, which can use the link up before the customer
 taps it; the branded email with a 6-digit code avoids that.
 
-Tell Claude (or a developer) once that's done: the branded code email in
-`supabase/auth-email-templates.json` and a higher sending limit can only be
-applied after custom SMTP is on.
+Once custom SMTP is enabled, apply the 6-digit code template from
+`supabase/auth-email-templates.json`:
+- In **Supabase → Authentication → Emails → Templates**, update both **Magic
+  Link** and **Confirm Signup** with the subjects and HTML bodies from
+  `supabase/auth-email-templates.json` (which use `{{ .Token }}` instead of
+  `{{ .ConfirmationURL }}`).
 
 ## 2. Google sign-in (optional)
 

@@ -7,31 +7,52 @@ import { formatInr } from '../lib/format.js';
 const categories = getCategories();
 const path = Astro.url.pathname;
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-  <p class="bg-ink px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-white/90">
+<header class="sticky top-0 z-40 border-b border-line/80 bg-white/95 backdrop-blur-md">
+  <p class="bg-ink px-3 py-1.5 text-center text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/90">
     Free insured shipping above {formatInr(SITE.freeShippingAboveInr)} · {SITE.returnDays}-day returns · Certified diamonds
   </p>
-  <div class="container-page flex h-16 items-center justify-between gap-4 lg:h-20">
-    <details class="group lg:hidden">
-      <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
-        <Icon name="menu" class="h-6 w-6 group-open:hidden" />
-        <Icon name="close" class="hidden h-6 w-6 group-open:block" />
-      </summary>
-      <nav class="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-line bg-white px-6 py-4 shadow-lg" aria-label="Main">
-        <ul class="flex flex-col">
-          {categories.map((c) => (
-            <li><a href={categoryUrl(c)} class="block py-3 font-garamond text-[22px]">{c.name}</a></li>
-          ))}
-          <li><a href="/collections" class="block py-3 font-garamond text-[22px]">All jewellery</a></li>
-        </ul>
-      </nav>
-    </details>
+  <div class="container-page relative flex h-14 sm:h-16 items-center justify-between lg:h-20">
+    <!-- Left: Hamburger Menu (Mobile) -->
+    <div class="flex items-center">
+      <details class="group lg:hidden">
+        <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full transition-colors hover:bg-cream [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <Icon name="menu" class="h-5 w-5 text-ink group-open:hidden" />
+          <Icon name="close" class="hidden h-5 w-5 text-ink group-open:block" />
+        </summary>
+        <nav class="absolute inset-x-0 top-full max-h-[85vh] overflow-y-auto border-b border-line bg-white/98 backdrop-blur-xl px-5 py-5 shadow-xl transition-all" aria-label="Main">
+          <p class="eyebrow mb-2 text-[10px]">The Collections</p>
+          <ul class="flex flex-col divide-y divide-line/60">
+            {categories.map((c) => (
+              <li>
+                <a href={categoryUrl(c)} class="flex items-center justify-between py-3 font-garamond text-[20px] text-ink transition-colors hover:text-gold">
+                  <span>{c.name}</span>
+                  <span class="text-[11px] font-sans font-normal text-subtle">{c.blurb.split(',')[0]}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/collections" class="flex items-center justify-between py-3 font-garamond text-[20px] text-ink transition-colors hover:text-gold">
+                <span>All Jewellery</span>
+                <span class="text-[10px] font-sans font-semibold uppercase tracking-wider text-gold">View all</span>
+              </a>
+            </li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-line/80">
+            <a href="/try-on?category=ring&sku=CELESTE-SOLITAIRE-RING" class="btn-gold w-full text-center py-2.5 text-[11px]">
+              <Icon name="photo_camera" class="h-4 w-4 text-gold" /> Virtual AR Try-On
+            </a>
+          </div>
+        </nav>
+      </details>
+    </div>
 
-    <a href="/" class="flex flex-col items-center text-center lg:items-start" aria-label={`${SITE.name} home`}>
-      <span class="whitespace-nowrap font-garamond text-[19px] leading-none tracking-[0.2em] sm:text-[22px] sm:tracking-[0.28em] lg:text-[26px]">CAEN JEWELS</span>
-      <span class="mt-1 whitespace-nowrap text-[8px] uppercase tracking-[0.24em] text-gold sm:text-[9px] sm:tracking-[0.3em]">{SITE.tagline}</span>
+    <!-- Center: Brand Logo (Always perfectly centered on mobile viewports) -->
+    <a href="/" class="absolute left-1/2 -translate-x-1/2 lg:static lg:left-auto lg:translate-x-0 flex flex-col items-center text-center lg:items-start" aria-label={`${SITE.name} home`}>
+      <span class="whitespace-nowrap font-garamond text-[18px] leading-none tracking-[0.22em] sm:text-[22px] sm:tracking-[0.28em] lg:text-[26px]">CAEN JEWELS</span>
+      <span class="mt-0.5 whitespace-nowrap text-[7.5px] uppercase tracking-[0.26em] text-gold sm:text-[9px] sm:tracking-[0.3em]">{SITE.tagline}</span>
     </a>
 
+    <!-- Desktop Navigation -->
     <nav class="hidden lg:block" aria-label="Main">
       <ul class="flex items-center gap-8 text-[12px] font-medium uppercase tracking-[0.16em]">
         {categories.map((c) => (
@@ -42,15 +63,16 @@ const path = Astro.url.pathname;
       </ul>
     </nav>
 
-    <div class="flex items-center">
-    <a href="/account" data-account-link class="relative flex h-11 w-11 items-center justify-center transition-colors hover:text-gold" aria-label="Sign in">
-      <Icon name="account_circle" class="h-6 w-6" data-account-out />
-      <Icon name="account_circle-fill" class="hidden h-6 w-6 text-gold" data-account-in />
-    </a>
-    <a href="/cart" class="relative flex h-11 w-11 items-center justify-center transition-colors hover:text-gold" aria-label="Shopping bag">
-      <Icon name="shopping_bag" class="h-6 w-6" />
-      <span data-cart-count class="absolute right-1 top-1 hidden h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-semibold text-white"></span>
-    </a>
+    <!-- Right: Account & Cart Icons -->
+    <div class="flex items-center gap-0.5 sm:gap-1">
+      <a href="/account" data-account-link class="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full transition-colors hover:text-gold hover:bg-cream/60" aria-label="Sign in">
+        <Icon name="account_circle" class="h-5 w-5 sm:h-6 sm:w-6" data-account-out />
+        <Icon name="account_circle-fill" class="hidden h-5 w-5 sm:h-6 sm:w-6 text-gold" data-account-in />
+      </a>
+      <a href="/cart" class="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full transition-colors hover:text-gold hover:bg-cream/60" aria-label="Shopping bag">
+        <Icon name="shopping_bag" class="h-5 w-5 sm:h-6 sm:w-6" />
+        <span data-cart-count class="absolute right-0.5 top-0.5 sm:right-1 sm:top-1 hidden h-4 min-w-4 sm:h-[18px] sm:min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[9px] sm:text-[10px] font-semibold text-white"></span>
+      </a>
     </div>
   </div>
 </header>

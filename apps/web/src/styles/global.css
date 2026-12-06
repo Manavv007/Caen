@@ -38,16 +38,16 @@
 
 @layer components {
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-gold;
+    @apply text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-gold;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded bg-ink px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 sm:px-6 sm:py-3.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.16em] text-white transition-all hover:bg-ink-soft active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 shadow-sm;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded border border-ink/80 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/80 px-5 py-3 sm:px-6 sm:py-3.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.16em] text-ink transition-all hover:bg-ink hover:text-white active:scale-[0.99];
   }
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded border border-gold/60 bg-cream px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-sand;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gold/60 bg-cream px-5 py-3 sm:px-6 sm:py-3.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.16em] text-ink transition-all hover:bg-sand active:scale-[0.99];
   }
   .container-page {
     @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10;
